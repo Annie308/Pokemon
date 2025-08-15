@@ -10,7 +10,7 @@
 #include "inventory.h" 
 
 int main(){ 
-    read_pokemon_inventory();
+    write_pokemon_inventory("13");
     generate_path(0,0);
     generate_grass();
     render();

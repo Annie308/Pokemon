@@ -7,6 +7,7 @@
 #include <filesystem>
 #include <fstream>
 #include <nlohmann/json.hpp>
+#include <algorithm>
 
 std::vector<PokemonInventory> poke_inventories;
 
@@ -32,6 +33,7 @@ void read_pokemon_inventory(){
         p.id = stoi(id);
         p.stats = stats["stats"];
         p.level = stats["level"];
+        p.hp = stats["hp"];
         for (auto &[level, moves]: stats["moves"]["level"].items()){
             if (p.level >= stoi(level)){      //level need for that move
                 for (auto& m: moves){
@@ -52,14 +54,13 @@ void read_pokemon_inventory(){
     }*/
 }
 
-PokemonInventory target_pokemon(std::string &name){
-    read_pokemon_inventory();
+PokemonInventory target_pokemon(int id){
     for (auto &pokemon: poke_inventories){
-        if (pokemon.name == name){
+        if (pokemon.id == id){
             return pokemon;
         }
     }
-    return poke_inventories[0];
+    return {};
 }
 
 void write_pokemon_inventory(std::string id){
@@ -73,23 +74,23 @@ void write_pokemon_inventory(std::string id){
     nlohmann::json inv_data = nlohmann::json::parse(infile);
     fetchData(id); 
 
-    if (data.id != stoi(id)){
-
-
         inv_data["pokemons"][id] = {
             {"name", data.name},
             {"id", stoi(id)},
             {"stats", data.base_experience},
+            {"hp", data.hp},
+            {"level", 1}
         };
 
-        inv_data["pokemons"][id]["level"] = nlohmann::json::array();
+        std::sort(data.moves.begin(), data.moves.end());                    //remove duplicates
+        auto last = std::unique(data.moves.begin(), data.moves.end());        
+        data.moves.erase(last, data.moves.end());  
 
         for (auto &move: data.moves){
             int level = learn_set[move];            //get level that moved is learned at
 
             if (level != 0){
                 inv_data["pokemons"][id]["moves"]["level"][std::to_string(level)].emplace_back(move);
-            }
             }
         }
 

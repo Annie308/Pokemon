@@ -4,6 +4,7 @@
 #include <SFML/Graphics.hpp>
 #include <optional>
 #include <random>
+#include "inventory.h"
 
 struct PokemonData{
     int id;
@@ -12,6 +13,7 @@ struct PokemonData{
     int height;
     int weight;
     std::vector<std::string> moves;
+    float hp;
 };
 
 struct PokemonMoves{
@@ -25,36 +27,34 @@ struct PokemonMoves{
 
 extern PokemonData data;
 extern PokemonMoves pokemon_moves;
+extern std::vector<PokemonMoves> poke_moves;
 extern std::mt19937 rgn;   
+
+extern bool running;
 
 
 void generate_pokemon_data(std::string biome);
+void user_inputs();         //thread for inputs using "std::cin"
+int move_choosen(int choice);
+
+class MyPokemon;
 
 class Pokemon{
 public:
-    Pokemon(int id);
+    Pokemon(int id, sf::Font &font);
 
     void draw(sf::RenderWindow &window);
-
+    void update_hp();
+    
+    friend class MyPokemon;
+    
+private:
     sf::Texture texture;
     std::optional<sf::Sprite> sprite;
-};
-
-class BattleScreen{
-public:
-    BattleScreen(){
-
-    }
-};
-
-class PokemonStats{
-public:
-    PokemonStats(int id, sf::Font &font);
-
-    void draw(sf::RenderWindow &window);
-
     std::optional<sf::Text> text;
+    float hp;
 };
+
 
 class BattleMsg{
 public:
@@ -69,10 +69,20 @@ public:
 
 class MyPokemon{
 public:
-    MyPokemon();
+    MyPokemon(int id, sf::Font &font);
 
+    void display_stats();
     void draw(sf::RenderWindow &window);
+    void fight(Pokemon &pokemon);
 
+    friend class Pokemon;
+
+private:
     sf::Texture texture;
     std::optional<sf::Sprite> pokemon;
+    std::optional<sf::Text> text;
+
+private:
+    float hp;
+    PokemonInventory target_; 
 };

@@ -3,148 +3,211 @@
         "pokeball": 1
     },
     "pokemons": {
-        "1": {
-            "id": 1,
+        "13": {
+            "hp": 40.0,
+            "id": 13,
             "level": 1,
             "moves": {
                 "level": {
                     "1": [
-                        "tackle",
-                        "growl"
-                    ],
-                    "13": [
-                        "vine-whip"
+                        "poison-sting",
+                        "string-shot"
                     ],
                     "15": [
-                        "take-down"
-                    ],
-                    "20": [
-                        "poison-powder"
-                    ],
-                    "25": [
-                        "sweet-scent"
-                    ],
-                    "27": [
-                        "double-edge",
-                        "razor-leaf"
-                    ],
-                    "31": [
-                        "worry-seed"
-                    ],
-                    "33": [
-                        "power-whip"
-                    ],
-                    "34": [
-                        "growth"
-                    ],
-                    "37": [
-                        "seed-bomb"
-                    ],
-                    "39": [
-                        "synthesis"
-                    ],
-                    "41": [
-                        "sleep-powder"
-                    ],
-                    "48": [
-                        "solar-beam"
-                    ],
-                    "7": [
-                        "leech-seed"
+                        "bug-bite"
                     ]
                 }
             },
-            "name": "bulbasaur",
-            "stats": 64
+            "name": "weedle",
+            "stats": 39
         },
-        "10": {
-            "id": 10,
+        "41": {
+            "hp": 40.0,
+            "id": 41,
             "level": 1,
             "moves": {
                 "level": {
                     "1": [
-                        "pound"
+                        "absorb",
+                        "gust",
+                        "leech-life"
+                    ],
+                    "10": [
+                        "supersonic"
+                    ],
+                    "11": [
+                        "astonish"
+                    ],
+                    "15": [
+                        "bite"
+                    ],
+                    "21": [
+                        "confuse-ray"
+                    ],
+                    "23": [
+                        "swift"
+                    ],
+                    "25": [
+                        "cross-poison"
+                    ],
+                    "28": [
+                        "toxic",
+                        "wing-attack"
+                    ],
+                    "31": [
+                        "air-cutter"
+                    ],
+                    "33": [
+                        "acrobatics"
+                    ],
+                    "36": [
+                        "haze",
+                        "mean-look"
+                    ],
+                    "37": [
+                        "venoshock"
+                    ],
+                    "41": [
+                        "air-slash",
+                        "poison-fang"
+                    ],
+                    "43": [
+                        "quick-guard"
+                    ],
+                    "6": [
+                        "hypnosis"
                     ]
                 }
             },
-            "name": "caterpie",
-            "stats": 39
+            "name": "zubat",
+            "stats": 49
+        },
+        "74": {
+            "hp": 40.0,
+            "id": 74,
+            "level": 1,
+            "moves": {
+                "level": {
+                    "1": [
+                        "tackle"
+                    ],
+                    "11": [
+                        "defense-curl"
+                    ],
+                    "15": [
+                        "iron-defense",
+                        "take-down"
+                    ],
+                    "16": [
+                        "magnitude",
+                        "rock-throw"
+                    ],
+                    "21": [
+                        "self-destruct"
+                    ],
+                    "23": [
+                        "rock-slide"
+                    ],
+                    "25": [
+                        "smack-down"
+                    ],
+                    "26": [
+                        "harden"
+                    ],
+                    "3": [
+                        "sand-attack"
+                    ],
+                    "31": [
+                        "earthquake",
+                        "rock-blast",
+                        "rollout"
+                    ],
+                    "32": [
+                        "bulldoze"
+                    ],
+                    "36": [
+                        "explosion",
+                        "stealth-rock"
+                    ],
+                    "39": [
+                        "stone-edge"
+                    ],
+                    "4": [
+                        "sandstorm"
+                    ],
+                    "46": [
+                        "double-edge"
+                    ],
+                    "6": [
+                        "bide",
+                        "mud-sport"
+                    ],
+                    "8": [
+                        "rock-polish"
+                    ],
+                    "9": [
+                        "mud-slap"
+                    ]
+                }
+            },
+            "name": "geodude",
+            "stats": 60
         },
         "92": {
+            "hp": 30.0,
             "id": 92,
             "level": 1,
             "moves": {
                 "level": {
                     "1": [
-                        "night-shade",
-                        "confuse-ray",
-                        "lick",
-                        "smog",
                         "astonish",
-                        "night-shade",
                         "confuse-ray",
                         "lick",
-                        "smog",
-                        "astonish"
+                        "night-shade",
+                        "smog"
                     ],
                     "13": [
-                        "mean-look",
                         "mean-look"
                     ],
                     "14": [
-                        "will-o-wisp",
                         "will-o-wisp"
                     ],
                     "16": [
-                        "curse",
                         "curse"
                     ],
                     "18": [
-                        "venoshock",
                         "venoshock"
                     ],
                     "21": [
-                        "toxic",
                         "toxic"
                     ],
                     "22": [
-                        "sucker-punch",
                         "sucker-punch"
                     ],
                     "26": [
-                        "payback",
                         "payback"
                     ],
                     "27": [
-                        "hypnosis",
                         "hypnosis"
                     ],
                     "35": [
-                        "dream-eater",
                         "dream-eater"
                     ],
                     "36": [
-                        "destiny-bond",
-                        "shadow-ball",
                         "dark-pulse",
                         "destiny-bond",
-                        "shadow-ball",
-                        "dark-pulse"
+                        "shadow-ball"
                     ],
                     "41": [
-                        "nightmare",
                         "nightmare"
                     ],
                     "43": [
-                        "hex",
                         "hex"
                     ],
                     "7": [
-                        "poison-gas",
                         "poison-gas"
                     ],
                     "8": [
-                        "spite",
                         "spite"
                     ]
                 }

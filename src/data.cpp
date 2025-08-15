@@ -14,6 +14,8 @@ PokemonMoves pokemon_moves;
 std::unordered_map<std::string, int> learn_set;
 
 void fetchData(std::string num){
+    if (!learn_set.empty()){learn_set.clear();}
+
     auto response = cpr::Get(cpr::Url{"https://pokeapi.co/api/v2/pokemon/" + num + "/"});
     if (response.status_code == 200){
         nlohmann::json j = nlohmann::json::parse(response.text);
@@ -22,6 +24,14 @@ void fetchData(std::string num){
         data.base_experience = j["base_experience"];
         data.height = j["height"];
         data.weight = j["weight"];
+
+        for (auto &[i, stat]: j["stats"].items()){
+            if (stat["stat"]["name"].get<std::string>() == "hp"){
+                data.hp = stat["base_stat"];
+            }
+        }
+
+        std::cout<<data.hp<<std::endl;
 
         for (auto &[moves, stats]: j["moves"].items()){
             std::string move_name = stats["move"]["name"];

@@ -21,7 +21,6 @@ std::vector<std::optional<Grass>> grasses;
 std::vector<Unwalkable> unwalkables;
 std::optional<Pokemon> pokemon;
 std::optional<MyPokemon> myPokemon;
-std::optional<PokemonStats> pokemonStats;
 
 Player player;
 
@@ -120,6 +119,7 @@ void render(){
     }
 
     BattleMsg battleMsg(font);
+    std::thread input(user_inputs);         //initiate input thread
 
    sf::RenderWindow window(sf::VideoMode(sf::Vector2u(config::SCREEN_WIDTH, config::SCREEN_HEIGHT)),"Pokemon");
    window.setFramerateLimit(60);
@@ -157,20 +157,14 @@ void render(){
                     if (keyEvent ->scancode == sf::Keyboard::Scancode::F){
                         battling = true;
                         read_pokemon_inventory();
-                        int my_id=0;
-
-                        if (!poke_inventories.empty()) {
-                            my_id = poke_inventories[0].id;
-                         }else{
-                            std::cerr <<"cannot found id";
-                            return;
-                         } 
+                        int my_id=13;
 
                         if (!loadPokemonTextures(my_id)){
                             std::cerr <<"cannot load texture";
                             return;
                         }
-                        myPokemon.emplace();                  //create the myPokemon object with the texture
+                        myPokemon.emplace(my_id, font);                  //create the myPokemon object with the texture
+                        myPokemon->fight(*pokemon);
                         battleMsg.fight(data.name);      //display fight message
 
                         write_pokemon_inventory(std::to_string(data.id));     //catch pokemon
@@ -186,8 +180,7 @@ void render(){
             if (!loadPokemonTextures(data.id)){
                 return;
             }
-            pokemon.emplace(data.id);
-            pokemonStats.emplace(data.id, font);
+            pokemon.emplace(data.id, font);
             pokemon_encounter =false;
         }
 
@@ -212,12 +205,13 @@ void render(){
             player.draw(window);
         }else if (screen == Screen::BATTLE){
             pokemon->draw(window);
-            pokemonStats->draw(window);
             battleMsg.draw(window);
             if (battling){
                 myPokemon->draw(window);
             }
         }
         window.display();
+
     }
+    input.join();
 }

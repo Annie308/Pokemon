@@ -14,9 +14,10 @@ struct PokemonInventory{
     std::string type;
     int stats;
     std::vector<std::string> moves;
+    float hp;
 };
 
 extern std::vector<PokemonInventory> poke_inventories;
 void read_pokemon_inventory();
 void write_pokemon_inventory(std::string id);
-PokemonInventory target_pokemon(std::string &name);
+PokemonInventory target_pokemon(int id);
