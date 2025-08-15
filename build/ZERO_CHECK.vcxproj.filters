@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\annie\Documents\CppProjects\Pokemon\build\CMakeFiles\bb0645be5f1539e5695a7848ab27a484\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{A46B9FE8-5546-32C5-9C96-024E67141C03}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

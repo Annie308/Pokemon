@@ -1,0 +1,3 @@
+C:/Users/annie/Documents/CppProjects/Pokemon/build/CMakeFiles/Pokemon.dir
+C:/Users/annie/Documents/CppProjects/Pokemon/build/CMakeFiles/ALL_BUILD.dir
+C:/Users/annie/Documents/CppProjects/Pokemon/build/CMakeFiles/ZERO_CHECK.dir
